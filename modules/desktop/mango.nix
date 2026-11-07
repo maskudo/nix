@@ -1,38 +1,25 @@
 {
-  pkgs,
   lib,
   config,
+  inputs,
   ...
 }:
 {
-  options = {
-    desktop.mango.enable = lib.mkOption {
-      description = "Enables mango";
-      default = false;
-      type = lib.types.bool;
-    };
+  imports = [ inputs.mango.nixosModules.mango ];
+
+  options.my.desktop.mango.enable = lib.mkOption {
+    description = "Enables mango";
+    default = false;
+    type = lib.types.bool;
   };
 
-  config = lib.mkIf config.desktop.mango.enable {
+  config = lib.mkIf config.my.desktop.mango.enable {
+    my.desktop.wayland.enable = lib.mkDefault true;
+
     programs.mango = {
       enable = true;
       addLoginEntry = true;
     };
     services.displayManager.defaultSession = "mango";
-
-    environment.systemPackages = with pkgs; [
-      waybar
-      hyprlock
-      swappy
-      foot
-      rofi
-      bemoji
-      awww
-      hyprshot
-      wl-clipboard
-      wl-clipboard-x11
-      wlr-randr
-      dunst
-    ];
   };
 }

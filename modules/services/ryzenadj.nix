@@ -6,14 +6,14 @@
 }:
 {
   options = {
-    ryzenadjModule.enable = lib.mkOption {
+    my.ryzenadj.enable = lib.mkOption {
       description = "Enables ryzenadj";
       default = false;
       type = lib.types.bool;
     };
   };
 
-  config = lib.mkIf config.ryzenadjModule.enable {
+  config = lib.mkIf config.my.ryzenadj.enable {
     environment.systemPackages = with pkgs; [
       ryzenadj
     ];

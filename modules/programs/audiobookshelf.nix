@@ -1,11 +1,11 @@
 { lib, config, ... }:
 let
   service = "audiobookshelf";
-  cfg = config.homelab.services.${service};
+  cfg = config.my.${service};
 in
 {
   options = {
-    homelab.services.${service} = {
+    my.${service} = {
       enable = lib.mkOption {
         type = lib.types.bool;
         default = false;

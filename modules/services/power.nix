@@ -6,14 +6,14 @@
 }:
 {
   options = {
-    powerModule.enable = lib.mkOption {
+    my.power.enable = lib.mkOption {
       description = "Enables intel undervolt and auto-cpufreq";
       default = false;
       type = lib.types.bool;
     };
   };
 
-  config = lib.mkIf config.powerModule.enable {
+  config = lib.mkIf config.my.power.enable {
     environment.systemPackages = with pkgs; [
       undervolt
       auto-cpufreq

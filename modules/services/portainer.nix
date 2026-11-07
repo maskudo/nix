@@ -7,7 +7,7 @@
 {
   imports = [ inputs.portainer-on-nixos.nixosModules.portainer ];
 
-  options.services.portainer-svc = {
+  options.my.portainer = {
     enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
@@ -15,7 +15,7 @@
     };
   };
 
-  config = lib.mkIf config.services.portainer-svc.enable {
+  config = lib.mkIf config.my.portainer.enable {
     services.portainer = {
       enable = true; # Default false
       version = "latest";

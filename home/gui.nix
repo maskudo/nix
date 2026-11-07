@@ -9,14 +9,14 @@ let
 in
 {
   options = {
-    home.guiApps.enable = lib.mkOption {
+    my.gui.enable = lib.mkOption {
       description = "Enables GUI Apps";
       default = true;
       type = lib.types.bool;
     };
   };
 
-  config = lib.mkIf config.home.guiApps.enable {
+  config = lib.mkIf config.my.gui.enable {
     nixpkgs.config.permittedInsecurePackages = [
       "electron-25.9.0"
     ];

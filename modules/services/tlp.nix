@@ -2,14 +2,14 @@
 {
 
   options = {
-    tlpModule.enable = lib.mkOption {
+    my.tlp.enable = lib.mkOption {
       description = "Enables Tlp";
       default = false;
       type = lib.types.bool;
     };
   };
 
-  config = lib.mkIf config.tlpModule.enable {
+  config = lib.mkIf config.my.tlp.enable {
     services.tlp = {
       enable = true;
       settings = {

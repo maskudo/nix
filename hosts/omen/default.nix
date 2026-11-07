@@ -2,20 +2,24 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./configuration.nix
     ./nvidia.nix
   ];
 
-  desktop.i3.enable = true;
-  desktop.hyprland.enable = false;
-  desktop.sway.enable = false;
-  desktop.niri.enable = false;
-  desktop.mango.enable = true;
-  powerModule.enable = false;
-  tlpModule.enable = false;
-  ryzenadjModule.enable = true;
+  my.desktop.i3.enable = true;
+  my.desktop.hyprland.enable = false;
+  my.desktop.sway.enable = false;
+  my.desktop.niri.enable = false;
+  my.desktop.mango.enable = true;
+  my.power.enable = false;
+  my.tlp.enable = false;
+  my.ryzenadj.enable = true;
+  my.gaming.enable = true;
+  my.nfs-client.enable = true;
 
-  services.nfs-client.enable = true;
+  services.xserver.videoDrivers = [
+    "nvidia"
+    "amdgpu"
+  ];
   environment.variables = {
     MONITOR1 = "eDP";
     MONITOR2 = "HDMI-1-0";

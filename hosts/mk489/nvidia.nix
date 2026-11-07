@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  enableGuiApps,
   config,
   ...
 }:
@@ -60,7 +59,7 @@
     };
   };
   # Enable OpenGL
-  specialisation = lib.mkIf enableGuiApps {
+  specialisation = lib.mkIf config.my.gui.enable {
     nvidia-graphics.configuration = {
       environment.etc."specialisation".text = "nvidia";
       boot.kernelModules = [

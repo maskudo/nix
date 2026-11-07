@@ -6,7 +6,7 @@
 }:
 {
   services.activitywatch = {
-    enable = config.home.guiApps.enable;
+    enable = config.my.gui.enable;
     watchers = {
       aw-watcher-afk = {
         package = pkgs.awatcher;
@@ -27,7 +27,7 @@
   };
   home.packages =
     with pkgs;
-    lib.mkIf config.home.guiApps.enable [
+    lib.mkIf config.my.gui.enable [
       awatcher
     ];
 }

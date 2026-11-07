@@ -2,18 +2,17 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./configuration.nix
     ./nvidia.nix
   ];
-  desktop.i3.enable = false;
-  desktop.hyprland.enable = false;
-  desktop.mango.enable = true;
-  gaming.enable = true;
-  powerModule.enable = true;
-  services.proxmox.enable = false;
-  services.nfs-server.enable = true;
-  homelab.services.k3s.enable = true;
-  homelab.services.audiobookshelf.enable = true;
+  my.desktop.i3.enable = false;
+  my.desktop.hyprland.enable = false;
+  my.desktop.mango.enable = true;
+  my.gaming.enable = true;
+  my.power.enable = true;
+  my.proxmox.enable = false;
+  my.nfs-server.enable = true;
+  my.k3s.enable = true;
+  my.audiobookshelf.enable = true;
 
   networking.bridges = {
     "vmbr0" = {

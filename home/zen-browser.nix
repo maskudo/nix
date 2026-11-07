@@ -7,7 +7,7 @@
 {
   imports = [ inputs.zen-browser.homeModules.beta ];
 
-  config = lib.mkIf config.home.guiApps.enable {
+  config = lib.mkIf config.my.gui.enable {
     programs.zen-browser = {
       enable = true;
 

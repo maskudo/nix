@@ -5,14 +5,14 @@
   ...
 }:
 {
-  options.services.nfs-client = {
+  options.my.nfs-client = {
     enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
       description = "Enable NFS Client";
     };
   };
-  config = lib.mkIf config.services.nfs-client.enable {
+  config = lib.mkIf config.my.nfs-client.enable {
     services.rpcbind.enable = true; # needed for NFS
     boot.initrd = {
       supportedFilesystems = [ "nfs" ];

@@ -41,7 +41,6 @@
       nixosConfigurations = {
         mk489 = libx.mkHost {
           username = mk489;
-          enableGuiApps = true;
         };
         omen = libx.mkHost {
           username = omen;
@@ -57,7 +56,6 @@
         mk489 = libx.mkHome {
           system = "x86_64-linux";
           username = mk489;
-          enableGuiApps = true;
           mods = [
             (
               { ... }:
@@ -78,12 +76,8 @@
       };
 
       darwinConfigurations = {
-        "mac" = inputs.nix-darwin.lib.darwinSystem {
-          modules = [ ./hosts/mac ];
-          specialArgs = {
-            inherit inputs;
-            username = "mac";
-          };
+        mac = libx.mkDarwin {
+          username = "mac";
         };
       };
 

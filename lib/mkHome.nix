@@ -1,13 +1,9 @@
-{
-  inputs,
-  ...
-}:
+{ inputs, ... }:
 {
   mkHome =
     {
       username,
       system ? "x86_64-linux",
-      enableGuiApps ? true,
       unstablePkgs ? import inputs.unstable {
         system = system;
         config.allowUnfree = true;
@@ -30,7 +26,6 @@
         (
           { ... }:
           {
-            home.guiApps.enable = enableGuiApps;
             programs.nix-index-database.comma.enable = true;
           }
         )
@@ -42,36 +37,7 @@
           username
           inputs
           system
-          enableGuiApps
           ;
       };
-    };
-
-  mkHost =
-    {
-      username,
-      enableGuiApps ? true,
-      system ? "x86_64-linux",
-      unstablePkgs ? import inputs.unstable {
-        system = system;
-        config.allowUnfree = true;
-      },
-    }:
-    inputs.nixpkgs.lib.nixosSystem {
-      specialArgs = {
-        inherit
-          inputs
-          system
-          username
-          unstablePkgs
-          enableGuiApps
-          ;
-      };
-      modules = [
-        ../hosts
-        inputs.grub2-themes.nixosModules.default
-        inputs.flake-programs-sqlite.nixosModules.programs-sqlite
-        inputs.mango.nixosModules.mango
-      ];
     };
 }

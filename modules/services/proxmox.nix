@@ -12,14 +12,14 @@ in
   imports = [
     proxmox-nixos.nixosModules.proxmox-ve
   ];
-  options.services.proxmox = {
+  options.my.proxmox = {
     enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
       description = "Enable Proxmox VE";
     };
   };
-  config = lib.mkIf config.services.proxmox.enable {
+  config = lib.mkIf config.my.proxmox.enable {
     services.proxmox-ve = {
       enable = true;
       ipAddress = "192.168.1.67";

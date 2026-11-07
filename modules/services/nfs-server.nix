@@ -1,13 +1,13 @@
 { lib, config, ... }:
 {
-  options.services.nfs-server = {
+  options.my.nfs-server = {
     enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
       description = "Enable NFS Server";
     };
   };
-  config = lib.mkIf config.services.nfs-server.enable {
+  config = lib.mkIf config.my.nfs-server.enable {
     boot.supportedFilesystems = [ "nfs" ];
     boot.initrd.kernelModules = [ "nfs" ];
     services.nfs.server = {

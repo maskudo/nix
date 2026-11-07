@@ -6,14 +6,14 @@
 }:
 {
   options = {
-    gaming.enable = lib.mkOption {
+    my.gaming.enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
       description = "Enable gaming";
     };
   };
 
-  config = lib.mkIf config.gaming.enable {
+  config = lib.mkIf config.my.gaming.enable {
     hardware.xone.enable = true; # xbox controller
 
     programs.steam = {

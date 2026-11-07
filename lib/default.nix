@@ -1,9 +1,4 @@
 { inputs, ... }:
-let
-  helpers = import ./helpers.nix {
-    inherit inputs;
-  };
-in
-{
-  inherit (helpers) mkHost mkHome;
-}
+(import ./mkHost.nix { inherit inputs; })
+// (import ./mkHome.nix { inherit inputs; })
+// (import ./mkDarwin.nix { inherit inputs; })
