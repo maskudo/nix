@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, config, ... }:
 {
-  services.flatpak.enable = true;
+  services.flatpak.enable = config.my.gui.enable;
 }

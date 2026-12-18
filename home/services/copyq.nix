@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, config, ... }:
 {
-  services.copyq.enable = true;
+  services.copyq.enable = config.my.gui.enable;
 }

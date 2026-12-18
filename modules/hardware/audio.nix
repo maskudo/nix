@@ -1,5 +1,10 @@
-{ pkgs, ... }:
 {
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+lib.mkIf config.my.gui.enable {
   environment.systemPackages = with pkgs; [ playerctl ];
   services = {
     pulseaudio.enable = false;

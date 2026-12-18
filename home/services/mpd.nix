@@ -1,7 +1,12 @@
-{ username, ... }:
+{
+  username,
+  lib,
+  config,
+  ...
+}:
 {
 
-  services.mpd = {
+  services.mpd = lib.mkIf config.my.gui.enable {
     enable = true;
     musicDirectory = "/home/${username}/Music";
     extraConfig = ''
