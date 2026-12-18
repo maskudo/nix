@@ -22,6 +22,13 @@
   services.openssh.enable = true;
   programs.nix-index.enable = true;
 
+  programs.nh = {
+    enable = true;
+    clean.enable = true;
+    clean.extraArgs = "--keep-since 4d --keep 3";
+    flake = "/Users/${username}/nix";
+  };
+
   networking = {
     knownNetworkServices = [
       "Wi-Fi"
@@ -34,15 +41,6 @@
   };
 
   nix = {
-    gc = {
-      automatic = true;
-      interval = {
-        Hour = 3;
-        Minute = 15;
-        Weekday = 7;
-      };
-      options = "--delete-older-than 14d";
-    };
     optimise.automatic = true;
     # Necessary for using flakes on this system.
     settings.experimental-features = "nix-command flakes";

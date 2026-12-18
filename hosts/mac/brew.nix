@@ -17,6 +17,7 @@
       "activitywatch"
       "claude"
       "docker-desktop"
+      "floorp"
       "google-chrome"
       "gpodder"
       "macshot"

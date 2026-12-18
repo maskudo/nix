@@ -29,7 +29,6 @@ in
         # (discord.override {
         #   withVencord = true;
         # })
-        floorp-bin
         # google-chrome
         kitty
         localsend
@@ -40,7 +39,7 @@ in
       ]
       ++ lib.optionals isDarwin [
         vicinae
-        raycast
+        # raycast
         iina
         postman
         nodemon
