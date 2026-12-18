@@ -9,8 +9,6 @@
     proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
     grub2-themes.url = "github:vinceliuice/grub2-themes";
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
-    portainer-on-nixos.url = "gitlab:cbleslie/portainer-on-nixos";
-    portainer-on-nixos.inputs.nixpkgs.follows = "nixpkgs";
     flake-programs-sqlite.url = "github:wamserma/flake-programs-sqlite";
     flake-programs-sqlite.inputs.nixpkgs.follows = "unstable";
     nix-index-database.url = "github:nix-community/nix-index-database";
@@ -95,7 +93,7 @@
           description = "Minimal flake with only a devshell";
           path = ./templates/simple;
         };
+        default = inputs.self.templates.simple;
       };
-      defaultTemplate = inputs.self.templates.simple;
     };
 }

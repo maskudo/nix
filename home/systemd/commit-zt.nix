@@ -5,7 +5,7 @@
   ...
 }:
 {
-  systemd.user.services.commit-zt = lib.mkIf pkgs.stdenv.isLinux {
+  systemd.user.services.commit-zt = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     Unit = {
       Description = "Automatic Git Commit and Push";
     };
@@ -17,7 +17,7 @@
     };
   };
 
-  systemd.user.timers.commit-zt = lib.mkIf pkgs.stdenv.isLinux {
+  systemd.user.timers.commit-zt = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     Unit = {
       Description = "Make regular backups of zt to git.";
     };
