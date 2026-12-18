@@ -28,6 +28,7 @@
     let
       mk489 = "mk489";
       omen = "omen";
+      optiplex = "optiplex";
       libx = import ./lib {
         inherit
           inputs
@@ -45,6 +46,9 @@
         omen = libx.mkHost {
           username = omen;
         };
+        optiplex = libx.mkHost {
+          username = optiplex;
+        };
       };
 
       # Standalone home-manager configuration entrypoint
@@ -61,6 +65,19 @@
               { ... }:
               {
                 services.sync-photos.enable = true;
+              }
+            )
+          ];
+        };
+        optiplex = libx.mkHome {
+          system = "x86_64-linux";
+          username = optiplex;
+          mods = [
+            (
+              { ... }:
+              {
+                services.sync-photos.enable = true;
+                my.gui.enable = false;
               }
             )
           ];

@@ -10,6 +10,7 @@
       nix
       vim
       just
+      tmux
     ];
   };
 }

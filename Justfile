@@ -11,6 +11,15 @@ mk489r:
   --target-host mk489@192.168.1.67 \
   --ask-sudo-password
 
+optiplex:
+	sudo nixos-rebuild switch --flake .#optiplex
+optiplexb:
+	sudo nixos-rebuild boot --flake .#optiplex
+
+optiplexh:
+	nix run nixpkgs#home-manager -- build --flake .#optiplex
+	nix run nixpkgs#home-manager -- switch --flake .#optiplex
+
 omen:
 	sudo nixos-rebuild switch --flake .#omen
 omenb:
