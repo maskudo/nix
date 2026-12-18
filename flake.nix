@@ -27,7 +27,6 @@
     inputs:
     let
       mk489 = "mk489";
-      omen = "omen";
       optiplex = "optiplex";
       libx = import ./lib {
         inherit
@@ -42,9 +41,6 @@
       nixosConfigurations = {
         mk489 = libx.mkHost {
           username = mk489;
-        };
-        omen = libx.mkHost {
-          username = omen;
         };
         optiplex = libx.mkHost {
           username = optiplex;
@@ -81,10 +77,6 @@
               }
             )
           ];
-        };
-        omen = libx.mkHome {
-          system = "x86_64-linux";
-          username = omen;
         };
         mac = libx.mkHome {
           system = "aarch64-darwin";

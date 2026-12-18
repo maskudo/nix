@@ -20,15 +20,6 @@ optiplexh:
 	nix run nixpkgs#home-manager -- build --flake .#optiplex
 	nix run nixpkgs#home-manager -- switch --flake .#optiplex
 
-omen:
-	sudo nixos-rebuild switch --flake .#omen
-omenb:
-	sudo nixos-rebuild boot --flake .#omen
-
-omenh:
-	nix run nixpkgs#home-manager -- build --flake .#omen
-	nix run nixpkgs#home-manager -- switch --flake .#omen
-
 mac:
   sudo darwin-rebuild switch --flake .#mac
 

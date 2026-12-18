@@ -10,12 +10,3 @@ nixos:
 
 mk489:
 	sudo nixos-rebuild switch --flake .#mk489
-
-
-omen:
-	sudo nixos-rebuild switch --flake .#omen
-
-omenh:
-	nix run nixpkgs#home-manager -- build --flake .#omen
-	nix run nixpkgs#home-manager -- switch --flake .#omen
-
