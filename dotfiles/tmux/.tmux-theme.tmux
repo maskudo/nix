@@ -24,5 +24,7 @@ set "status-left-length" 50
 tmux set-option -wg "mode-style" "bg=#37344a,fg=$_white"
 tmux set-option -g "message-style" "bg=$_visual_grey,fg=$_white"
 
+set "window-status-style" "default"
+set "window-status-current-style" "default"
 set "window-status-format" "#[fg=$_white,bg=default] #I|#W "
 set "window-status-current-format" "#[fg=$_black,bg=$_visual_grey,nobold]#[fg=$_white,bg=$_rosepine_green,nobold] #I|#W #[fg=$_visual_grey,bg=default,nobold,nounderscore,noitalics]"

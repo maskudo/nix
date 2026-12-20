@@ -1,4 +1,7 @@
 { inputs, ... }:
+let
+  hmModule = import ./hmModule.nix { inherit inputs; };
+in
 {
   mkHost =
     {
@@ -8,6 +11,7 @@
         system = system;
         config.allowUnfree = true;
       },
+      homeMods ? [ ],
     }:
     inputs.nixpkgs.lib.nixosSystem {
       specialArgs = {
@@ -24,6 +28,11 @@
         ../modules/services
         ../modules/desktop
         ../modules/hardware
+        inputs.home-manager.nixosModules.home-manager
+        (hmModule {
+          inherit username system homeMods;
+          isDarwin = false;
+        })
         { system.stateVersion = "23.05"; }
       ];
     };

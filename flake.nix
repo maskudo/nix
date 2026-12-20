@@ -31,6 +31,23 @@
           inputs
           ;
       };
+      mk489HomeMods = [
+        (
+          { ... }:
+          {
+            services.sync-photos.enable = true;
+          }
+        )
+      ];
+      optiplexHomeMods = [
+        (
+          { ... }:
+          {
+            services.sync-photos.enable = true;
+            my.gui.enable = false;
+          }
+        )
+      ];
     in
     {
       # NixOS configuration entrypoint
@@ -39,9 +56,11 @@
       nixosConfigurations = {
         mk489 = libx.mkHost {
           username = mk489;
+          homeMods = mk489HomeMods;
         };
         optiplex = libx.mkHost {
           username = optiplex;
+          homeMods = optiplexHomeMods;
         };
       };
 
@@ -54,27 +73,12 @@
         mk489 = libx.mkHome {
           system = "x86_64-linux";
           username = mk489;
-          mods = [
-            (
-              { ... }:
-              {
-                services.sync-photos.enable = true;
-              }
-            )
-          ];
+          mods = mk489HomeMods;
         };
         optiplex = libx.mkHome {
           system = "x86_64-linux";
           username = optiplex;
-          mods = [
-            (
-              { ... }:
-              {
-                services.sync-photos.enable = true;
-                my.gui.enable = false;
-              }
-            )
-          ];
+          mods = optiplexHomeMods;
         };
         mac = libx.mkHome {
           system = "aarch64-darwin";
